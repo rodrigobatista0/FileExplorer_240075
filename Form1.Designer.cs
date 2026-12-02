@@ -235,7 +235,7 @@
             treeNode3.Text = "🖥️ Desktop";
             treeNode4.Name = "nodeDownloads";
             treeNode4.Text = "📥 Downloads";
-            treeNode5.Name = "nodeDownloads";
+            treeNode5.Name = "nodeDocuments";
             treeNode5.Text = "📄 Documents";
             treeNode6.Name = "nodePictures";
             treeNode6.Text = "🖼️ Pictures";
