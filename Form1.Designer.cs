@@ -86,6 +86,7 @@
             this.menuPoints = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.selecionarTudoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.desmarcarTudoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.btnPaste = new System.Windows.Forms.Button();
             this.panelTop.SuspendLayout();
             this.panelLeft.SuspendLayout();
             this.panelToolBar.SuspendLayout();
@@ -264,6 +265,7 @@
             this.panelToolBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelToolBar.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panelToolBar.Controls.Add(this.btnPaste);
             this.panelToolBar.Controls.Add(this.btnDetails);
             this.panelToolBar.Controls.Add(this.btnPoint);
             this.panelToolBar.Controls.Add(this.btnView);
@@ -295,7 +297,7 @@
             // 
             this.btnPoint.FlatAppearance.BorderSize = 0;
             this.btnPoint.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPoint.Location = new System.Drawing.Point(468, 6);
+            this.btnPoint.Location = new System.Drawing.Point(517, 6);
             this.btnPoint.Name = "btnPoint";
             this.btnPoint.Size = new System.Drawing.Size(75, 40);
             this.btnPoint.TabIndex = 9;
@@ -307,7 +309,7 @@
             // 
             this.btnView.FlatAppearance.BorderSize = 0;
             this.btnView.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnView.Location = new System.Drawing.Point(380, 6);
+            this.btnView.Location = new System.Drawing.Point(429, 6);
             this.btnView.Name = "btnView";
             this.btnView.Size = new System.Drawing.Size(82, 40);
             this.btnView.TabIndex = 4;
@@ -319,7 +321,7 @@
             // 
             this.btnSort.FlatAppearance.BorderSize = 0;
             this.btnSort.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSort.Location = new System.Drawing.Point(290, 6);
+            this.btnSort.Location = new System.Drawing.Point(339, 6);
             this.btnSort.Name = "btnSort";
             this.btnSort.Size = new System.Drawing.Size(84, 40);
             this.btnSort.TabIndex = 4;
@@ -332,7 +334,7 @@
             this.btnTrash.FlatAppearance.BorderSize = 0;
             this.btnTrash.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTrash.Font = new System.Drawing.Font("Segoe UI Emoji", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTrash.Location = new System.Drawing.Point(247, 6);
+            this.btnTrash.Location = new System.Drawing.Point(296, 6);
             this.btnTrash.Name = "btnTrash";
             this.btnTrash.Size = new System.Drawing.Size(47, 40);
             this.btnTrash.TabIndex = 8;
@@ -345,7 +347,7 @@
             this.btnRename.FlatAppearance.BorderSize = 0;
             this.btnRename.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRename.Font = new System.Drawing.Font("Segoe UI Emoji", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRename.Location = new System.Drawing.Point(202, 6);
+            this.btnRename.Location = new System.Drawing.Point(251, 6);
             this.btnRename.Name = "btnRename";
             this.btnRename.Size = new System.Drawing.Size(45, 40);
             this.btnRename.TabIndex = 6;
@@ -551,6 +553,19 @@
             this.desmarcarTudoToolStripMenuItem.Size = new System.Drawing.Size(161, 22);
             this.desmarcarTudoToolStripMenuItem.Text = "Desmarcar Tudo";
             // 
+            // btnPaste
+            // 
+            this.btnPaste.FlatAppearance.BorderSize = 0;
+            this.btnPaste.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPaste.Font = new System.Drawing.Font("Segoe UI Emoji", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPaste.Location = new System.Drawing.Point(200, 6);
+            this.btnPaste.Name = "btnPaste";
+            this.btnPaste.Size = new System.Drawing.Size(45, 40);
+            this.btnPaste.TabIndex = 10;
+            this.btnPaste.Text = "📋";
+            this.btnPaste.UseVisualStyleBackColor = true;
+            this.btnPaste.Click += new System.EventHandler(this.btnPaste_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -623,6 +638,7 @@
         private System.Windows.Forms.ContextMenuStrip menuPoints;
         private System.Windows.Forms.ToolStripMenuItem selecionarTudoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem desmarcarTudoToolStripMenuItem;
+        private System.Windows.Forms.Button btnPaste;
     }
 }
 

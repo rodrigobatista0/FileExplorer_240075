@@ -42,14 +42,11 @@
             // 
             // menuEditor
             // 
-            this.menuEditor.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.menuEditor.Dock = System.Windows.Forms.DockStyle.None;
             this.menuEditor.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fileToolStripMenuItem});
             this.menuEditor.Location = new System.Drawing.Point(0, 0);
             this.menuEditor.Name = "menuEditor";
-            this.menuEditor.Size = new System.Drawing.Size(45, 24);
+            this.menuEditor.Size = new System.Drawing.Size(600, 24);
             this.menuEditor.TabIndex = 0;
             this.menuEditor.Text = "menuStrip1";
             // 
@@ -84,6 +81,7 @@
             // 
             this.btnItalic.BackColor = System.Drawing.Color.Transparent;
             this.btnItalic.FlatAppearance.BorderSize = 0;
+            this.btnItalic.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnItalic.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnItalic.Location = new System.Drawing.Point(64, 0);
             this.btnItalic.Name = "btnItalic";
@@ -98,6 +96,7 @@
             this.btnBold.BackColor = System.Drawing.Color.Transparent;
             this.btnBold.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.btnBold.FlatAppearance.BorderSize = 0;
+            this.btnBold.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBold.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBold.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnBold.Location = new System.Drawing.Point(12, 0);

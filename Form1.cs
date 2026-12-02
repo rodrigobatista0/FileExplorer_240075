@@ -876,6 +876,11 @@ namespace FileExplorer_240075
             FillClipboard(false);
         }
 
+        private void btnPaste_Click(object sender, EventArgs e)
+        {
+            PasteItems();
+        }
+
         private void PasteItems()
         {
             if (currentPath == "" || clipPaths.Count == 0)
