@@ -446,10 +446,6 @@ namespace FileExplorer_240075
 
         private void ConfigureTree()
         {
-            if (txtDirectory.Text != "💻  This PC  >")
-            {
-                lsvExplorer.View = View.Details;
-            }
             string user = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
             SetTag("nodeHome", user);
