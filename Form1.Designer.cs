@@ -364,7 +364,7 @@
             this.btnCopy.Name = "btnCopy";
             this.btnCopy.Size = new System.Drawing.Size(45, 40);
             this.btnCopy.TabIndex = 5;
-            this.btnCopy.Text = "📋";
+            this.btnCopy.Text = "📄";
             this.btnCopy.UseVisualStyleBackColor = true;
             this.btnCopy.Click += new System.EventHandler(this.btnCopy_Click);
             // 
