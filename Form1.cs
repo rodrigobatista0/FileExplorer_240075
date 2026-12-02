@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
+using System.Drawing.Text;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -20,6 +22,7 @@ namespace FileExplorer_240075
         string currentPath = null;
         string currentTitle = null;
         private const string ThisPcText = "💻  This PC  >";
+        string ordenarPor = "Name";
 
         // Histórico de navegação
         List<string> backList = new List<string>();
@@ -88,6 +91,7 @@ namespace FileExplorer_240075
             btnBack.Enabled = backList.Count > 0;
             btnForward.Enabled = forwardList.Count > 0;
             btnUp.Enabled = path != "";
+            btnNew.Enabled = path != "";
 
             if (changedKind)
             {
@@ -681,7 +685,28 @@ namespace FileExplorer_240075
                 {
                     DirectoryInfo folder = new DirectoryInfo(path);
 
-                    foreach (DirectoryInfo dir in folder.GetDirectories())
+                    List<DirectoryInfo> dirs = new List<DirectoryInfo>(folder.GetDirectories());
+                    List<FileInfo> files = new List<FileInfo>(folder.GetFiles());
+
+                    string criterio = ordenarPor.ToLower();
+
+                    if (criterio == "date modified")
+                    {
+                        dirs = dirs.OrderByDescending(d => d.LastWriteTime).ToList();
+                        files = files.OrderByDescending(f => f.LastWriteTime).ToList();
+                    }
+                    else if (criterio == "size")
+                    {
+                        dirs = dirs.OrderBy(d => d.Name).ToList();
+                        files = files.OrderBy(f => f.Length).ToList();
+                    }
+                    else
+                    {
+                        dirs = dirs.OrderBy(d => d.Name).ToList();
+                        files = files.OrderBy(f => f.Name).ToList();
+                    }
+
+                    foreach (DirectoryInfo dir in dirs)
                     {
                         if ((dir.Attributes & FileAttributes.Hidden) == FileAttributes.Hidden)
                         {
@@ -696,7 +721,7 @@ namespace FileExplorer_240075
                         items.Add(item);
                     }
 
-                    foreach (FileInfo file in folder.GetFiles())
+                    foreach (FileInfo file in files)
                     {
                         if ((file.Attributes & FileAttributes.Hidden) == FileAttributes.Hidden)
                         {
@@ -999,6 +1024,109 @@ namespace FileExplorer_240075
 
         #endregion
 
+        #region Details e menu •••
+        private void btnDetails_Click(object sender, EventArgs e)
+        {
+            ShowProperties();
+        }
+
+        private void ShowProperties()
+        {
+            string path;
+
+            if (lsvExplorer.SelectedItems.Count > 1)
+            {
+                MessageBox.Show(lsvExplorer.SelectedItems.Count + " itens selecionados.", "Properties");
+                return;
+            }
+            else if (lsvExplorer.SelectedItems.Count == 1)
+            {
+                path = lsvExplorer.SelectedItems[0].Tag.ToString();
+            }
+            else if (currentPath != "")
+            {
+                path = currentPath;
+            }
+            else
+            {
+                return;
+            }
+
+            try
+            {
+                string text;
+
+                if (Directory.Exists(path))
+                {
+                    DirectoryInfo dir = new DirectoryInfo(path);
+
+                    text = "Name: " + dir.Name + "\n"
+                         + "Type: File folder\n"
+                         + "Location: " + path + "\n"
+                         + "Contains: " + dir.GetFiles().Length + " files, " + dir.GetDirectories().Length + " folders\n"
+                         + "Created: " + dir.CreationTime.ToString("dd/MM/yyyy HH:mm") + "\n"
+                         + "Modified: " + dir.LastWriteTime.ToString("dd/MM/yyyy HH:mm");
+                }
+                else
+                {
+                    FileInfo file = new FileInfo(path);
+
+                    text = "Name: " + file.Name + "\n"
+                         + "Type: " + file.Extension.TrimStart('.').ToUpper() + " File\n"
+                         + "Location: " + file.DirectoryName + "\n"
+                         + "Size: " + FormatSize(file.Length) + " (" + file.Length.ToString("N0") + " bytes)\n"
+                         + "Created: " + file.CreationTime.ToString("dd/MM/yyyy HH:mm") + "\n"
+                         + "Modified: " + file.LastWriteTime.ToString("dd/MM/yyyy HH:mm") + "\n"
+                         + "Read-only: " + (file.IsReadOnly ? "Yes" : "No");
+                }
+
+                MessageBox.Show(text, "Properties");
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show("Não tens permissão para ver as propriedades.", "Properties");
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show(ex.Message, "Properties");
+            }
+        }
+        // Menu dos pontos
+        private void btnPoint_Click(object sender, EventArgs e)
+        {
+            menuPoints.Show(btnPoint, new Point(0, btnPoint.Height));
+        }
+        private void menuPoint_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            ToolStripItem clicked = e.ClickedItem;
+
+            if (clicked == selecionarTudoToolStripMenuItem)
+            {
+                lsvExplorer.BeginUpdate();
+                foreach (ListViewItem item in lsvExplorer.Items)
+                {
+                    item.Selected = true;
+                }
+                lsvExplorer.EndUpdate();
+                lsvExplorer.Focus();
+            }
+            else if (clicked == desmarcarTudoToolStripMenuItem)
+            {
+                lsvExplorer.SelectedItems.Clear();
+                lsvExplorer.Focus();
+            }
+        }
+        #endregion
+
+        #region Menu Sort
+        private void menuSort_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            ordenarPor = e.ClickedItem.Text;
+
+            LoadList(currentPath);
+        }
+        #endregion
+
         #region Rename
         private void btnRename_Click(object sender, EventArgs e)
         {
@@ -1180,6 +1308,75 @@ namespace FileExplorer_240075
 
 
         #endregion
+        #region Menu New
+        private void stripFolder_Click(object sender, EventArgs e)
+        {
+            CreateNew("New Folder", "", true);
+        }
+
+        private void stripTXT_Click(object sender, EventArgs e)
+        {
+            CreateNew("New Text Document", ".txt", false);
+        }
+
+        private void CreateNew(string baseName, string ext, bool isDir)
+        {
+            if(currentPath == "")
+            {
+                return;
+            }
+
+            string name = baseName + ext;
+            int n = 2;
+
+            while(File.Exists(Path.Combine(currentPath, name)) || Directory.Exists(Path.Combine(currentPath, name)))
+            {
+                name = baseName + " (" + n + ")" + ext;
+                n++;
+            }
+            string path = Path.Combine(currentPath, name);
+
+            try
+            {
+                if (isDir)
+                {
+                    Directory.CreateDirectory(path);
+                }
+                else
+                {
+                    File.Create(path).Close(); 
+                }
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show("Não tens permissão para criar aqui.", "New");
+                return;
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show(ex.Message, "New");
+                return;
+            }
+
+            LoadList(currentPath);
+            SelectAndRename(name);
+        }
+        private void SelectAndRename(string name)
+        {
+            foreach (ListViewItem item in lsvExplorer.Items)
+            {
+                if (item.Text == name)
+                {
+                    lsvExplorer.SelectedItems.Clear();
+                    lsvExplorer.Focus();
+                    item.Selected = true;
+                    item.EnsureVisible();
+                    item.BeginEdit();
+                    break;
+                }
+            }
+        }
+        #endregion
 
         #region MenuView
         private void menuView_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
@@ -1241,8 +1438,30 @@ namespace FileExplorer_240075
         }
         private void ApplyView(View view, int iconSize)
         {
+            if (iconSize > 0 && imlLarge.ImageSize.Width != iconSize)
+            {
+                lsvExplorer.LargeImageList = null;
+
+                imlLarge.Images.Clear();
+                imlFileExplorer.Images.Clear();
+                imlLarge.ImageSize = new Size(iconSize, iconSize);
+
+                lsvExplorer.LargeImageList = imlLarge;
+
+                foreach (ListViewItem item in lsvExplorer.Items)
+                {
+                    SetIcon(item);
+                }
+            }
+
+            if (view == View.Tile)
+            {
+                lsvExplorer.TileSize = new Size(260, iconSize + 10);
+            }
+
             lsvExplorer.View = view;
         }
         #endregion
+
     }
 }

@@ -29,22 +29,22 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.TreeNode treeNode1 = new System.Windows.Forms.TreeNode("🏠 Home");
-            System.Windows.Forms.TreeNode treeNode2 = new System.Windows.Forms.TreeNode("🖼️ Gallery");
-            System.Windows.Forms.TreeNode treeNode3 = new System.Windows.Forms.TreeNode("🖥️ Desktop");
-            System.Windows.Forms.TreeNode treeNode4 = new System.Windows.Forms.TreeNode("📥 Downloads");
-            System.Windows.Forms.TreeNode treeNode5 = new System.Windows.Forms.TreeNode("📄 Documents");
-            System.Windows.Forms.TreeNode treeNode6 = new System.Windows.Forms.TreeNode("🖼️ Pictures");
-            System.Windows.Forms.TreeNode treeNode7 = new System.Windows.Forms.TreeNode("🎵 Music");
-            System.Windows.Forms.TreeNode treeNode8 = new System.Windows.Forms.TreeNode("🎬 Videos");
-            System.Windows.Forms.TreeNode treeNode9 = new System.Windows.Forms.TreeNode("📌 Quick Access", new System.Windows.Forms.TreeNode[] {
-            treeNode3,
-            treeNode4,
-            treeNode5,
-            treeNode6,
-            treeNode7,
-            treeNode8});
-            System.Windows.Forms.TreeNode treeNode10 = new System.Windows.Forms.TreeNode("💻 This PC");
+            System.Windows.Forms.TreeNode treeNode21 = new System.Windows.Forms.TreeNode("🏠 Home");
+            System.Windows.Forms.TreeNode treeNode22 = new System.Windows.Forms.TreeNode("🖼️ Gallery");
+            System.Windows.Forms.TreeNode treeNode23 = new System.Windows.Forms.TreeNode("🖥️ Desktop");
+            System.Windows.Forms.TreeNode treeNode24 = new System.Windows.Forms.TreeNode("📥 Downloads");
+            System.Windows.Forms.TreeNode treeNode25 = new System.Windows.Forms.TreeNode("📄 Documents");
+            System.Windows.Forms.TreeNode treeNode26 = new System.Windows.Forms.TreeNode("🖼️ Pictures");
+            System.Windows.Forms.TreeNode treeNode27 = new System.Windows.Forms.TreeNode("🎵 Music");
+            System.Windows.Forms.TreeNode treeNode28 = new System.Windows.Forms.TreeNode("🎬 Videos");
+            System.Windows.Forms.TreeNode treeNode29 = new System.Windows.Forms.TreeNode("📌 Quick Access", new System.Windows.Forms.TreeNode[] {
+            treeNode23,
+            treeNode24,
+            treeNode25,
+            treeNode26,
+            treeNode27,
+            treeNode28});
+            System.Windows.Forms.TreeNode treeNode30 = new System.Windows.Forms.TreeNode("💻 This PC");
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.panelTop = new System.Windows.Forms.Panel();
             this.txtSearch = new System.Windows.Forms.TextBox();
@@ -85,12 +85,15 @@
             this.stripTXT = new System.Windows.Forms.ToolStripMenuItem();
             this.lsvExplorer = new System.Windows.Forms.ListView();
             this.menuPoints = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.selecionarTudoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.desmarcarTudoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.panelTop.SuspendLayout();
             this.panelLeft.SuspendLayout();
             this.panelToolBar.SuspendLayout();
             this.menuSort.SuspendLayout();
             this.menuView.SuspendLayout();
             this.menuNew.SuspendLayout();
+            this.menuPoints.SuspendLayout();
             this.SuspendLayout();
             // 
             // panelTop
@@ -115,7 +118,7 @@
             this.txtSearch.ForeColor = System.Drawing.Color.Gray;
             this.txtSearch.Location = new System.Drawing.Point(637, 5);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(151, 27);
+            this.txtSearch.Size = new System.Drawing.Size(151, 23);
             this.txtSearch.TabIndex = 1;
             this.txtSearch.Text = "Search This PC";
             this.txtSearch.Enter += new System.EventHandler(this.txtSearch_Enter);
@@ -130,7 +133,7 @@
             this.txtDirectory.Font = new System.Drawing.Font("Segoe UI Emoji", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDirectory.Location = new System.Drawing.Point(221, 6);
             this.txtDirectory.Name = "txtDirectory";
-            this.txtDirectory.Size = new System.Drawing.Size(410, 27);
+            this.txtDirectory.Size = new System.Drawing.Size(410, 23);
             this.txtDirectory.TabIndex = 1;
             this.txtDirectory.Text = "💻  This PC  >";
             this.txtDirectory.Enter += new System.EventHandler(this.txtDirectory_Enter);
@@ -225,31 +228,31 @@
             this.trwFile.ItemHeight = 30;
             this.trwFile.Location = new System.Drawing.Point(0, -3);
             this.trwFile.Name = "trwFile";
-            treeNode1.Name = "nodeHome";
-            treeNode1.Text = "🏠 Home";
-            treeNode2.Name = "nodeGallery";
-            treeNode2.Text = "🖼️ Gallery";
-            treeNode3.Name = "nodeDesktop";
-            treeNode3.Text = "🖥️ Desktop";
-            treeNode4.Name = "nodeDownloads";
-            treeNode4.Text = "📥 Downloads";
-            treeNode5.Name = "nodeDownloads";
-            treeNode5.Text = "📄 Documents";
-            treeNode6.Name = "nodePictures";
-            treeNode6.Text = "🖼️ Pictures";
-            treeNode7.Name = "nodeMusic";
-            treeNode7.Text = "🎵 Music";
-            treeNode8.Name = "nodeVideos";
-            treeNode8.Text = "🎬 Videos";
-            treeNode9.Name = "nodeQuickAcess";
-            treeNode9.Text = "📌 Quick Access";
-            treeNode10.Name = "nodeThisPC";
-            treeNode10.Text = "💻 This PC";
+            treeNode21.Name = "nodeHome";
+            treeNode21.Text = "🏠 Home";
+            treeNode22.Name = "nodeGallery";
+            treeNode22.Text = "🖼️ Gallery";
+            treeNode23.Name = "nodeDesktop";
+            treeNode23.Text = "🖥️ Desktop";
+            treeNode24.Name = "nodeDownloads";
+            treeNode24.Text = "📥 Downloads";
+            treeNode25.Name = "nodeDownloads";
+            treeNode25.Text = "📄 Documents";
+            treeNode26.Name = "nodePictures";
+            treeNode26.Text = "🖼️ Pictures";
+            treeNode27.Name = "nodeMusic";
+            treeNode27.Text = "🎵 Music";
+            treeNode28.Name = "nodeVideos";
+            treeNode28.Text = "🎬 Videos";
+            treeNode29.Name = "nodeQuickAcess";
+            treeNode29.Text = "📌 Quick Access";
+            treeNode30.Name = "nodeThisPC";
+            treeNode30.Text = "💻 This PC";
             this.trwFile.Nodes.AddRange(new System.Windows.Forms.TreeNode[] {
-            treeNode1,
-            treeNode2,
-            treeNode9,
-            treeNode10});
+            treeNode21,
+            treeNode22,
+            treeNode29,
+            treeNode30});
             this.trwFile.ShowLines = false;
             this.trwFile.ShowPlusMinus = false;
             this.trwFile.Size = new System.Drawing.Size(246, 493);
@@ -288,6 +291,7 @@
             this.btnDetails.TabIndex = 4;
             this.btnDetails.Text = "Details";
             this.btnDetails.UseVisualStyleBackColor = true;
+            this.btnDetails.Click += new System.EventHandler(this.btnDetails_Click);
             // 
             // btnPoint
             // 
@@ -299,6 +303,7 @@
             this.btnPoint.TabIndex = 9;
             this.btnPoint.Text = "•••";
             this.btnPoint.UseVisualStyleBackColor = true;
+            this.btnPoint.Click += new System.EventHandler(this.btnPoint_Click);
             // 
             // btnView
             // 
@@ -410,24 +415,25 @@
             this.dateToolStripMenuItem,
             this.sizeToolStripMenuItem});
             this.menuSort.Name = "menuSort";
-            this.menuSort.Size = new System.Drawing.Size(176, 76);
+            this.menuSort.Size = new System.Drawing.Size(150, 70);
+            this.menuSort.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuSort_ItemClicked);
             // 
             // nameToolStripMenuItem
             // 
             this.nameToolStripMenuItem.Name = "nameToolStripMenuItem";
-            this.nameToolStripMenuItem.Size = new System.Drawing.Size(175, 24);
+            this.nameToolStripMenuItem.Size = new System.Drawing.Size(149, 22);
             this.nameToolStripMenuItem.Text = "Name";
             // 
             // dateToolStripMenuItem
             // 
             this.dateToolStripMenuItem.Name = "dateToolStripMenuItem";
-            this.dateToolStripMenuItem.Size = new System.Drawing.Size(175, 24);
+            this.dateToolStripMenuItem.Size = new System.Drawing.Size(149, 22);
             this.dateToolStripMenuItem.Text = "Date Modified";
             // 
             // sizeToolStripMenuItem
             // 
             this.sizeToolStripMenuItem.Name = "sizeToolStripMenuItem";
-            this.sizeToolStripMenuItem.Size = new System.Drawing.Size(175, 24);
+            this.sizeToolStripMenuItem.Size = new System.Drawing.Size(149, 22);
             this.sizeToolStripMenuItem.Text = "Size";
             // 
             // menuView
@@ -443,37 +449,37 @@
             this.tilesToolStripMenuItem,
             this.contentToolStripMenuItem});
             this.menuView.Name = "menuView";
-            this.menuView.Size = new System.Drawing.Size(188, 212);
+            this.menuView.Size = new System.Drawing.Size(160, 180);
             this.menuView.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuView_ItemClicked);
             // 
             // extraLargeIconsToolStripMenuItem
             // 
             this.extraLargeIconsToolStripMenuItem.Name = "extraLargeIconsToolStripMenuItem";
-            this.extraLargeIconsToolStripMenuItem.Size = new System.Drawing.Size(187, 26);
+            this.extraLargeIconsToolStripMenuItem.Size = new System.Drawing.Size(159, 22);
             this.extraLargeIconsToolStripMenuItem.Text = "Extra large icons";
             // 
             // largeIconsToolStripMenuItem
             // 
             this.largeIconsToolStripMenuItem.Name = "largeIconsToolStripMenuItem";
-            this.largeIconsToolStripMenuItem.Size = new System.Drawing.Size(187, 26);
+            this.largeIconsToolStripMenuItem.Size = new System.Drawing.Size(159, 22);
             this.largeIconsToolStripMenuItem.Text = "Large icons";
             // 
             // mediumIconsToolStripMenuItem
             // 
             this.mediumIconsToolStripMenuItem.Name = "mediumIconsToolStripMenuItem";
-            this.mediumIconsToolStripMenuItem.Size = new System.Drawing.Size(187, 26);
+            this.mediumIconsToolStripMenuItem.Size = new System.Drawing.Size(159, 22);
             this.mediumIconsToolStripMenuItem.Text = "Medium icons";
             // 
             // smallIconsToolStripMenuItem
             // 
             this.smallIconsToolStripMenuItem.Name = "smallIconsToolStripMenuItem";
-            this.smallIconsToolStripMenuItem.Size = new System.Drawing.Size(187, 26);
+            this.smallIconsToolStripMenuItem.Size = new System.Drawing.Size(159, 22);
             this.smallIconsToolStripMenuItem.Text = "Small icons";
             // 
             // listToolStripMenuItem
             // 
             this.listToolStripMenuItem.Name = "listToolStripMenuItem";
-            this.listToolStripMenuItem.Size = new System.Drawing.Size(187, 26);
+            this.listToolStripMenuItem.Size = new System.Drawing.Size(159, 22);
             this.listToolStripMenuItem.Text = "List";
             // 
             // detailsToolStripMenuItem
@@ -481,19 +487,19 @@
             this.detailsToolStripMenuItem.Checked = true;
             this.detailsToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked;
             this.detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            this.detailsToolStripMenuItem.Size = new System.Drawing.Size(187, 26);
+            this.detailsToolStripMenuItem.Size = new System.Drawing.Size(159, 22);
             this.detailsToolStripMenuItem.Text = "Details";
             // 
             // tilesToolStripMenuItem
             // 
             this.tilesToolStripMenuItem.Name = "tilesToolStripMenuItem";
-            this.tilesToolStripMenuItem.Size = new System.Drawing.Size(187, 26);
+            this.tilesToolStripMenuItem.Size = new System.Drawing.Size(159, 22);
             this.tilesToolStripMenuItem.Text = "Tiles";
             // 
             // contentToolStripMenuItem
             // 
             this.contentToolStripMenuItem.Name = "contentToolStripMenuItem";
-            this.contentToolStripMenuItem.Size = new System.Drawing.Size(187, 26);
+            this.contentToolStripMenuItem.Size = new System.Drawing.Size(159, 22);
             this.contentToolStripMenuItem.Text = "Content";
             // 
             // menuNew
@@ -503,19 +509,21 @@
             this.stripFolder,
             this.stripTXT});
             this.menuNew.Name = "menuNew";
-            this.menuNew.Size = new System.Drawing.Size(179, 52);
+            this.menuNew.Size = new System.Drawing.Size(181, 70);
             // 
             // stripFolder
             // 
             this.stripFolder.Name = "stripFolder";
-            this.stripFolder.Size = new System.Drawing.Size(178, 24);
+            this.stripFolder.Size = new System.Drawing.Size(180, 22);
             this.stripFolder.Text = "Folder";
+            this.stripFolder.Click += new System.EventHandler(this.stripFolder_Click);
             // 
             // stripTXT
             // 
             this.stripTXT.Name = "stripTXT";
-            this.stripTXT.Size = new System.Drawing.Size(178, 24);
+            this.stripTXT.Size = new System.Drawing.Size(180, 22);
             this.stripTXT.Text = "Text Document";
+            this.stripTXT.Click += new System.EventHandler(this.stripTXT_Click);
             // 
             // lsvExplorer
             // 
@@ -538,12 +546,28 @@
             // menuPoints
             // 
             this.menuPoints.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.menuPoints.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.selecionarTudoToolStripMenuItem,
+            this.desmarcarTudoToolStripMenuItem});
             this.menuPoints.Name = "contextMenuStrip1";
-            this.menuPoints.Size = new System.Drawing.Size(76, 5);
+            this.menuPoints.Size = new System.Drawing.Size(162, 48);
+            this.menuPoints.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuPoint_ItemClicked);
+            // 
+            // selecionarTudoToolStripMenuItem
+            // 
+            this.selecionarTudoToolStripMenuItem.Name = "selecionarTudoToolStripMenuItem";
+            this.selecionarTudoToolStripMenuItem.Size = new System.Drawing.Size(161, 22);
+            this.selecionarTudoToolStripMenuItem.Text = "Selecionar Tudo";
+            // 
+            // desmarcarTudoToolStripMenuItem
+            // 
+            this.desmarcarTudoToolStripMenuItem.Name = "desmarcarTudoToolStripMenuItem";
+            this.desmarcarTudoToolStripMenuItem.Size = new System.Drawing.Size(161, 22);
+            this.desmarcarTudoToolStripMenuItem.Text = "Desmarcar Tudo";
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(800, 562);
@@ -566,6 +590,7 @@
             this.menuSort.ResumeLayout(false);
             this.menuView.ResumeLayout(false);
             this.menuNew.ResumeLayout(false);
+            this.menuPoints.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -611,6 +636,8 @@
         private System.Windows.Forms.ToolStripMenuItem stripTXT;
         private System.Windows.Forms.ListView lsvExplorer;
         private System.Windows.Forms.ContextMenuStrip menuPoints;
+        private System.Windows.Forms.ToolStripMenuItem selecionarTudoToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem desmarcarTudoToolStripMenuItem;
     }
 }
 
