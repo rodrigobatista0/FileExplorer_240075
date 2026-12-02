@@ -29,22 +29,22 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.TreeNode treeNode21 = new System.Windows.Forms.TreeNode("🏠 Home");
-            System.Windows.Forms.TreeNode treeNode22 = new System.Windows.Forms.TreeNode("🖼️ Gallery");
-            System.Windows.Forms.TreeNode treeNode23 = new System.Windows.Forms.TreeNode("🖥️ Desktop");
-            System.Windows.Forms.TreeNode treeNode24 = new System.Windows.Forms.TreeNode("📥 Downloads");
-            System.Windows.Forms.TreeNode treeNode25 = new System.Windows.Forms.TreeNode("📄 Documents");
-            System.Windows.Forms.TreeNode treeNode26 = new System.Windows.Forms.TreeNode("🖼️ Pictures");
-            System.Windows.Forms.TreeNode treeNode27 = new System.Windows.Forms.TreeNode("🎵 Music");
-            System.Windows.Forms.TreeNode treeNode28 = new System.Windows.Forms.TreeNode("🎬 Videos");
-            System.Windows.Forms.TreeNode treeNode29 = new System.Windows.Forms.TreeNode("📌 Quick Access", new System.Windows.Forms.TreeNode[] {
-            treeNode23,
-            treeNode24,
-            treeNode25,
-            treeNode26,
-            treeNode27,
-            treeNode28});
-            System.Windows.Forms.TreeNode treeNode30 = new System.Windows.Forms.TreeNode("💻 This PC");
+            System.Windows.Forms.TreeNode treeNode1 = new System.Windows.Forms.TreeNode("🏠 Home");
+            System.Windows.Forms.TreeNode treeNode2 = new System.Windows.Forms.TreeNode("🖼️ Gallery");
+            System.Windows.Forms.TreeNode treeNode3 = new System.Windows.Forms.TreeNode("🖥️ Desktop");
+            System.Windows.Forms.TreeNode treeNode4 = new System.Windows.Forms.TreeNode("📥 Downloads");
+            System.Windows.Forms.TreeNode treeNode5 = new System.Windows.Forms.TreeNode("📄 Documents");
+            System.Windows.Forms.TreeNode treeNode6 = new System.Windows.Forms.TreeNode("🖼️ Pictures");
+            System.Windows.Forms.TreeNode treeNode7 = new System.Windows.Forms.TreeNode("🎵 Music");
+            System.Windows.Forms.TreeNode treeNode8 = new System.Windows.Forms.TreeNode("🎬 Videos");
+            System.Windows.Forms.TreeNode treeNode9 = new System.Windows.Forms.TreeNode("📌 Quick Access", new System.Windows.Forms.TreeNode[] {
+            treeNode3,
+            treeNode4,
+            treeNode5,
+            treeNode6,
+            treeNode7,
+            treeNode8});
+            System.Windows.Forms.TreeNode treeNode10 = new System.Windows.Forms.TreeNode("💻 This PC");
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.panelTop = new System.Windows.Forms.Panel();
             this.txtSearch = new System.Windows.Forms.TextBox();
@@ -62,7 +62,6 @@
             this.btnView = new System.Windows.Forms.Button();
             this.btnSort = new System.Windows.Forms.Button();
             this.btnTrash = new System.Windows.Forms.Button();
-            this.btnShare = new System.Windows.Forms.Button();
             this.btnRename = new System.Windows.Forms.Button();
             this.btnCopy = new System.Windows.Forms.Button();
             this.btnCut = new System.Windows.Forms.Button();
@@ -228,31 +227,31 @@
             this.trwFile.ItemHeight = 30;
             this.trwFile.Location = new System.Drawing.Point(0, -3);
             this.trwFile.Name = "trwFile";
-            treeNode21.Name = "nodeHome";
-            treeNode21.Text = "🏠 Home";
-            treeNode22.Name = "nodeGallery";
-            treeNode22.Text = "🖼️ Gallery";
-            treeNode23.Name = "nodeDesktop";
-            treeNode23.Text = "🖥️ Desktop";
-            treeNode24.Name = "nodeDownloads";
-            treeNode24.Text = "📥 Downloads";
-            treeNode25.Name = "nodeDownloads";
-            treeNode25.Text = "📄 Documents";
-            treeNode26.Name = "nodePictures";
-            treeNode26.Text = "🖼️ Pictures";
-            treeNode27.Name = "nodeMusic";
-            treeNode27.Text = "🎵 Music";
-            treeNode28.Name = "nodeVideos";
-            treeNode28.Text = "🎬 Videos";
-            treeNode29.Name = "nodeQuickAcess";
-            treeNode29.Text = "📌 Quick Access";
-            treeNode30.Name = "nodeThisPC";
-            treeNode30.Text = "💻 This PC";
+            treeNode1.Name = "nodeHome";
+            treeNode1.Text = "🏠 Home";
+            treeNode2.Name = "nodeGallery";
+            treeNode2.Text = "🖼️ Gallery";
+            treeNode3.Name = "nodeDesktop";
+            treeNode3.Text = "🖥️ Desktop";
+            treeNode4.Name = "nodeDownloads";
+            treeNode4.Text = "📥 Downloads";
+            treeNode5.Name = "nodeDownloads";
+            treeNode5.Text = "📄 Documents";
+            treeNode6.Name = "nodePictures";
+            treeNode6.Text = "🖼️ Pictures";
+            treeNode7.Name = "nodeMusic";
+            treeNode7.Text = "🎵 Music";
+            treeNode8.Name = "nodeVideos";
+            treeNode8.Text = "🎬 Videos";
+            treeNode9.Name = "nodeQuickAcess";
+            treeNode9.Text = "📌 Quick Access";
+            treeNode10.Name = "nodeThisPC";
+            treeNode10.Text = "💻 This PC";
             this.trwFile.Nodes.AddRange(new System.Windows.Forms.TreeNode[] {
-            treeNode21,
-            treeNode22,
-            treeNode29,
-            treeNode30});
+            treeNode1,
+            treeNode2,
+            treeNode9,
+            treeNode10});
             this.trwFile.ShowLines = false;
             this.trwFile.ShowPlusMinus = false;
             this.trwFile.Size = new System.Drawing.Size(246, 493);
@@ -270,7 +269,6 @@
             this.panelToolBar.Controls.Add(this.btnView);
             this.panelToolBar.Controls.Add(this.btnSort);
             this.panelToolBar.Controls.Add(this.btnTrash);
-            this.panelToolBar.Controls.Add(this.btnShare);
             this.panelToolBar.Controls.Add(this.btnRename);
             this.panelToolBar.Controls.Add(this.btnCopy);
             this.panelToolBar.Controls.Add(this.btnCut);
@@ -297,7 +295,7 @@
             // 
             this.btnPoint.FlatAppearance.BorderSize = 0;
             this.btnPoint.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPoint.Location = new System.Drawing.Point(527, 6);
+            this.btnPoint.Location = new System.Drawing.Point(468, 6);
             this.btnPoint.Name = "btnPoint";
             this.btnPoint.Size = new System.Drawing.Size(75, 40);
             this.btnPoint.TabIndex = 9;
@@ -309,7 +307,7 @@
             // 
             this.btnView.FlatAppearance.BorderSize = 0;
             this.btnView.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnView.Location = new System.Drawing.Point(439, 6);
+            this.btnView.Location = new System.Drawing.Point(380, 6);
             this.btnView.Name = "btnView";
             this.btnView.Size = new System.Drawing.Size(82, 40);
             this.btnView.TabIndex = 4;
@@ -321,7 +319,7 @@
             // 
             this.btnSort.FlatAppearance.BorderSize = 0;
             this.btnSort.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSort.Location = new System.Drawing.Point(349, 6);
+            this.btnSort.Location = new System.Drawing.Point(290, 6);
             this.btnSort.Name = "btnSort";
             this.btnSort.Size = new System.Drawing.Size(84, 40);
             this.btnSort.TabIndex = 4;
@@ -334,25 +332,13 @@
             this.btnTrash.FlatAppearance.BorderSize = 0;
             this.btnTrash.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTrash.Font = new System.Drawing.Font("Segoe UI Emoji", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTrash.Location = new System.Drawing.Point(306, 6);
+            this.btnTrash.Location = new System.Drawing.Point(247, 6);
             this.btnTrash.Name = "btnTrash";
             this.btnTrash.Size = new System.Drawing.Size(47, 40);
             this.btnTrash.TabIndex = 8;
             this.btnTrash.Text = "🗑️";
             this.btnTrash.UseVisualStyleBackColor = true;
             this.btnTrash.Click += new System.EventHandler(this.btnTrash_Click);
-            // 
-            // btnShare
-            // 
-            this.btnShare.FlatAppearance.BorderSize = 0;
-            this.btnShare.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnShare.Font = new System.Drawing.Font("Segoe UI Emoji", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnShare.Location = new System.Drawing.Point(253, 6);
-            this.btnShare.Name = "btnShare";
-            this.btnShare.Size = new System.Drawing.Size(47, 40);
-            this.btnShare.TabIndex = 7;
-            this.btnShare.Text = "🔗";
-            this.btnShare.UseVisualStyleBackColor = true;
             // 
             // btnRename
             // 
@@ -509,19 +495,19 @@
             this.stripFolder,
             this.stripTXT});
             this.menuNew.Name = "menuNew";
-            this.menuNew.Size = new System.Drawing.Size(181, 70);
+            this.menuNew.Size = new System.Drawing.Size(155, 48);
             // 
             // stripFolder
             // 
             this.stripFolder.Name = "stripFolder";
-            this.stripFolder.Size = new System.Drawing.Size(180, 22);
+            this.stripFolder.Size = new System.Drawing.Size(154, 22);
             this.stripFolder.Text = "Folder";
             this.stripFolder.Click += new System.EventHandler(this.stripFolder_Click);
             // 
             // stripTXT
             // 
             this.stripTXT.Name = "stripTXT";
-            this.stripTXT.Size = new System.Drawing.Size(180, 22);
+            this.stripTXT.Size = new System.Drawing.Size(154, 22);
             this.stripTXT.Text = "Text Document";
             this.stripTXT.Click += new System.EventHandler(this.stripTXT_Click);
             // 
@@ -609,7 +595,6 @@
         private System.Windows.Forms.TreeView trwFile;
         private System.Windows.Forms.Panel panelToolBar;
         private System.Windows.Forms.Button btnNew;
-        private System.Windows.Forms.Button btnShare;
         private System.Windows.Forms.Button btnRename;
         private System.Windows.Forms.Button btnCopy;
         private System.Windows.Forms.Button btnCut;

@@ -42,11 +42,14 @@
             // 
             // menuEditor
             // 
+            this.menuEditor.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.menuEditor.Dock = System.Windows.Forms.DockStyle.None;
             this.menuEditor.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fileToolStripMenuItem});
             this.menuEditor.Location = new System.Drawing.Point(0, 0);
             this.menuEditor.Name = "menuEditor";
-            this.menuEditor.Size = new System.Drawing.Size(600, 24);
+            this.menuEditor.Size = new System.Drawing.Size(45, 24);
             this.menuEditor.TabIndex = 0;
             this.menuEditor.Text = "menuStrip1";
             // 
@@ -60,6 +63,8 @@
             // 
             // panelFormat
             // 
+            this.panelFormat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panelFormat.Controls.Add(this.btnItalic);
             this.panelFormat.Controls.Add(this.btnBold);
             this.panelFormat.Location = new System.Drawing.Point(0, 27);
@@ -104,6 +109,9 @@
             // 
             // rtbText
             // 
+            this.rtbText.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.rtbText.Location = new System.Drawing.Point(0, 62);
             this.rtbText.Name = "rtbText";
             this.rtbText.Size = new System.Drawing.Size(600, 302);
