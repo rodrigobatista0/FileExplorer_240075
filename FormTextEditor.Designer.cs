@@ -31,10 +31,10 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormTextEditor));
             this.menuEditor = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.panelFormat = new System.Windows.Forms.Panel();
-            this.btnBold = new System.Windows.Forms.Button();
-            this.btnItalic = new System.Windows.Forms.Button();
             this.itemSave = new System.Windows.Forms.ToolStripMenuItem();
+            this.panelFormat = new System.Windows.Forms.Panel();
+            this.btnItalic = new System.Windows.Forms.Button();
+            this.btnBold = new System.Windows.Forms.Button();
             this.rtbText = new System.Windows.Forms.RichTextBox();
             this.menuEditor.SuspendLayout();
             this.panelFormat.SuspendLayout();
@@ -61,6 +61,14 @@
             this.fileToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
             this.fileToolStripMenuItem.Text = "File";
             // 
+            // itemSave
+            // 
+            this.itemSave.Name = "itemSave";
+            this.itemSave.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
+            this.itemSave.Size = new System.Drawing.Size(180, 22);
+            this.itemSave.Text = "Save";
+            this.itemSave.Click += new System.EventHandler(this.itemSave_Click);
+            // 
             // panelFormat
             // 
             this.panelFormat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -71,6 +79,19 @@
             this.panelFormat.Name = "panelFormat";
             this.panelFormat.Size = new System.Drawing.Size(600, 29);
             this.panelFormat.TabIndex = 1;
+            // 
+            // btnItalic
+            // 
+            this.btnItalic.BackColor = System.Drawing.Color.Transparent;
+            this.btnItalic.FlatAppearance.BorderSize = 0;
+            this.btnItalic.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnItalic.Location = new System.Drawing.Point(64, 0);
+            this.btnItalic.Name = "btnItalic";
+            this.btnItalic.Size = new System.Drawing.Size(46, 29);
+            this.btnItalic.TabIndex = 1;
+            this.btnItalic.Text = "I";
+            this.btnItalic.UseVisualStyleBackColor = false;
+            this.btnItalic.Click += new System.EventHandler(this.btnItalic_Click);
             // 
             // btnBold
             // 
@@ -86,26 +107,6 @@
             this.btnBold.Text = "B";
             this.btnBold.UseVisualStyleBackColor = false;
             this.btnBold.Click += new System.EventHandler(this.btnBold_Click);
-            // 
-            // btnItalic
-            // 
-            this.btnItalic.BackColor = System.Drawing.Color.Transparent;
-            this.btnItalic.FlatAppearance.BorderSize = 0;
-            this.btnItalic.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnItalic.Location = new System.Drawing.Point(64, 0);
-            this.btnItalic.Name = "btnItalic";
-            this.btnItalic.Size = new System.Drawing.Size(46, 29);
-            this.btnItalic.TabIndex = 1;
-            this.btnItalic.Text = "I";
-            this.btnItalic.UseVisualStyleBackColor = false;
-            this.btnItalic.Click += new System.EventHandler(this.btnItalic_Click);
-            // 
-            // itemSave
-            // 
-            this.itemSave.Name = "itemSave";
-            this.itemSave.Size = new System.Drawing.Size(180, 22);
-            this.itemSave.Text = "Save";
-            this.itemSave.Click += new System.EventHandler(this.itemSave_Click);
             // 
             // rtbText
             // 
@@ -129,7 +130,7 @@
             this.Controls.Add(this.menuEditor);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.menuEditor;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FormTextEditor";
             this.Text = " Bloco de Notas";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormTextEditor_FormClosing);
