@@ -29,22 +29,22 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.TreeNode treeNode1 = new System.Windows.Forms.TreeNode("🏠 Home");
-            System.Windows.Forms.TreeNode treeNode2 = new System.Windows.Forms.TreeNode("🖼️ Gallery");
-            System.Windows.Forms.TreeNode treeNode3 = new System.Windows.Forms.TreeNode("🖥️ Desktop");
-            System.Windows.Forms.TreeNode treeNode4 = new System.Windows.Forms.TreeNode("📥 Downloads");
-            System.Windows.Forms.TreeNode treeNode5 = new System.Windows.Forms.TreeNode("📄 Documents");
-            System.Windows.Forms.TreeNode treeNode6 = new System.Windows.Forms.TreeNode("🖼️ Pictures");
-            System.Windows.Forms.TreeNode treeNode7 = new System.Windows.Forms.TreeNode("🎵 Music");
-            System.Windows.Forms.TreeNode treeNode8 = new System.Windows.Forms.TreeNode("🎬 Videos");
-            System.Windows.Forms.TreeNode treeNode9 = new System.Windows.Forms.TreeNode("📌 Quick Access", new System.Windows.Forms.TreeNode[] {
-            treeNode3,
-            treeNode4,
-            treeNode5,
-            treeNode6,
-            treeNode7,
-            treeNode8});
-            System.Windows.Forms.TreeNode treeNode10 = new System.Windows.Forms.TreeNode("💻 This PC");
+            System.Windows.Forms.TreeNode treeNode31 = new System.Windows.Forms.TreeNode("🏠 Home");
+            System.Windows.Forms.TreeNode treeNode32 = new System.Windows.Forms.TreeNode("🖼️ Gallery");
+            System.Windows.Forms.TreeNode treeNode33 = new System.Windows.Forms.TreeNode("🖥️ Desktop");
+            System.Windows.Forms.TreeNode treeNode34 = new System.Windows.Forms.TreeNode("📥 Downloads");
+            System.Windows.Forms.TreeNode treeNode35 = new System.Windows.Forms.TreeNode("📄 Documents");
+            System.Windows.Forms.TreeNode treeNode36 = new System.Windows.Forms.TreeNode("🖼️ Pictures");
+            System.Windows.Forms.TreeNode treeNode37 = new System.Windows.Forms.TreeNode("🎵 Music");
+            System.Windows.Forms.TreeNode treeNode38 = new System.Windows.Forms.TreeNode("🎬 Videos");
+            System.Windows.Forms.TreeNode treeNode39 = new System.Windows.Forms.TreeNode("📌 Quick Access", new System.Windows.Forms.TreeNode[] {
+            treeNode33,
+            treeNode34,
+            treeNode35,
+            treeNode36,
+            treeNode37,
+            treeNode38});
+            System.Windows.Forms.TreeNode treeNode40 = new System.Windows.Forms.TreeNode("💻 This PC");
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.panelTop = new System.Windows.Forms.Panel();
             this.txtSearch = new System.Windows.Forms.TextBox();
@@ -57,6 +57,7 @@
             this.panelLeft = new System.Windows.Forms.Panel();
             this.trwFile = new System.Windows.Forms.TreeView();
             this.panelToolBar = new System.Windows.Forms.Panel();
+            this.btnPaste = new System.Windows.Forms.Button();
             this.btnDetails = new System.Windows.Forms.Button();
             this.btnPoint = new System.Windows.Forms.Button();
             this.btnView = new System.Windows.Forms.Button();
@@ -86,7 +87,8 @@
             this.menuPoints = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.selecionarTudoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.desmarcarTudoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnPaste = new System.Windows.Forms.Button();
+            this.exportarPasteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.exportarTudoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.panelTop.SuspendLayout();
             this.panelLeft.SuspendLayout();
             this.panelToolBar.SuspendLayout();
@@ -228,31 +230,31 @@
             this.trwFile.ItemHeight = 30;
             this.trwFile.Location = new System.Drawing.Point(0, -3);
             this.trwFile.Name = "trwFile";
-            treeNode1.Name = "nodeHome";
-            treeNode1.Text = "🏠 Home";
-            treeNode2.Name = "nodeGallery";
-            treeNode2.Text = "🖼️ Gallery";
-            treeNode3.Name = "nodeDesktop";
-            treeNode3.Text = "🖥️ Desktop";
-            treeNode4.Name = "nodeDownloads";
-            treeNode4.Text = "📥 Downloads";
-            treeNode5.Name = "nodeDocuments";
-            treeNode5.Text = "📄 Documents";
-            treeNode6.Name = "nodePictures";
-            treeNode6.Text = "🖼️ Pictures";
-            treeNode7.Name = "nodeMusic";
-            treeNode7.Text = "🎵 Music";
-            treeNode8.Name = "nodeVideos";
-            treeNode8.Text = "🎬 Videos";
-            treeNode9.Name = "nodeQuickAcess";
-            treeNode9.Text = "📌 Quick Access";
-            treeNode10.Name = "nodeThisPC";
-            treeNode10.Text = "💻 This PC";
+            treeNode31.Name = "nodeHome";
+            treeNode31.Text = "🏠 Home";
+            treeNode32.Name = "nodeGallery";
+            treeNode32.Text = "🖼️ Gallery";
+            treeNode33.Name = "nodeDesktop";
+            treeNode33.Text = "🖥️ Desktop";
+            treeNode34.Name = "nodeDownloads";
+            treeNode34.Text = "📥 Downloads";
+            treeNode35.Name = "nodeDocuments";
+            treeNode35.Text = "📄 Documents";
+            treeNode36.Name = "nodePictures";
+            treeNode36.Text = "🖼️ Pictures";
+            treeNode37.Name = "nodeMusic";
+            treeNode37.Text = "🎵 Music";
+            treeNode38.Name = "nodeVideos";
+            treeNode38.Text = "🎬 Videos";
+            treeNode39.Name = "nodeQuickAcess";
+            treeNode39.Text = "📌 Quick Access";
+            treeNode40.Name = "nodeThisPC";
+            treeNode40.Text = "💻 This PC";
             this.trwFile.Nodes.AddRange(new System.Windows.Forms.TreeNode[] {
-            treeNode1,
-            treeNode2,
-            treeNode9,
-            treeNode10});
+            treeNode31,
+            treeNode32,
+            treeNode39,
+            treeNode40});
             this.trwFile.ShowLines = false;
             this.trwFile.ShowPlusMinus = false;
             this.trwFile.Size = new System.Drawing.Size(246, 493);
@@ -279,6 +281,19 @@
             this.panelToolBar.Name = "panelToolBar";
             this.panelToolBar.Size = new System.Drawing.Size(799, 49);
             this.panelToolBar.TabIndex = 3;
+            // 
+            // btnPaste
+            // 
+            this.btnPaste.FlatAppearance.BorderSize = 0;
+            this.btnPaste.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPaste.Font = new System.Drawing.Font("Segoe UI Emoji", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPaste.Location = new System.Drawing.Point(200, 6);
+            this.btnPaste.Name = "btnPaste";
+            this.btnPaste.Size = new System.Drawing.Size(45, 40);
+            this.btnPaste.TabIndex = 10;
+            this.btnPaste.Text = "📋";
+            this.btnPaste.UseVisualStyleBackColor = true;
+            this.btnPaste.Click += new System.EventHandler(this.btnPaste_Click);
             // 
             // btnDetails
             // 
@@ -536,9 +551,11 @@
             this.menuPoints.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuPoints.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.selecionarTudoToolStripMenuItem,
-            this.desmarcarTudoToolStripMenuItem});
+            this.desmarcarTudoToolStripMenuItem,
+            this.exportarPasteToolStripMenuItem,
+            this.exportarTudoToolStripMenuItem});
             this.menuPoints.Name = "contextMenuStrip1";
-            this.menuPoints.Size = new System.Drawing.Size(162, 48);
+            this.menuPoints.Size = new System.Drawing.Size(181, 114);
             this.menuPoints.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuPoint_ItemClicked);
             // 
             // selecionarTudoToolStripMenuItem
@@ -553,18 +570,19 @@
             this.desmarcarTudoToolStripMenuItem.Size = new System.Drawing.Size(161, 22);
             this.desmarcarTudoToolStripMenuItem.Text = "Desmarcar Tudo";
             // 
-            // btnPaste
+            // exportarPasteToolStripMenuItem
             // 
-            this.btnPaste.FlatAppearance.BorderSize = 0;
-            this.btnPaste.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPaste.Font = new System.Drawing.Font("Segoe UI Emoji", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPaste.Location = new System.Drawing.Point(200, 6);
-            this.btnPaste.Name = "btnPaste";
-            this.btnPaste.Size = new System.Drawing.Size(45, 40);
-            this.btnPaste.TabIndex = 10;
-            this.btnPaste.Text = "📋";
-            this.btnPaste.UseVisualStyleBackColor = true;
-            this.btnPaste.Click += new System.EventHandler(this.btnPaste_Click);
+            this.exportarPasteToolStripMenuItem.Name = "exportarPasteToolStripMenuItem";
+            this.exportarPasteToolStripMenuItem.Size = new System.Drawing.Size(161, 22);
+            this.exportarPasteToolStripMenuItem.Text = "Exportar Pasta";
+            this.exportarPasteToolStripMenuItem.Click += new System.EventHandler(this.exportarPasteToolStripMenuItem_Click);
+            // 
+            // exportarTudoToolStripMenuItem
+            // 
+            this.exportarTudoToolStripMenuItem.Name = "exportarTudoToolStripMenuItem";
+            this.exportarTudoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.exportarTudoToolStripMenuItem.Text = "Exportar Tudo";
+            this.exportarTudoToolStripMenuItem.Click += new System.EventHandler(this.exportarTudoToolStripMenuItem_Click);
             // 
             // Form1
             // 
@@ -639,6 +657,8 @@
         private System.Windows.Forms.ToolStripMenuItem selecionarTudoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem desmarcarTudoToolStripMenuItem;
         private System.Windows.Forms.Button btnPaste;
+        private System.Windows.Forms.ToolStripMenuItem exportarPasteToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem exportarTudoToolStripMenuItem;
     }
 }
 

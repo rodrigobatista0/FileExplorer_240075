@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 using VB = Microsoft.VisualBasic.FileIO;
 
 namespace FileExplorer_240075
@@ -1308,6 +1309,7 @@ namespace FileExplorer_240075
 
 
         #endregion
+
         #region Menu New
         private void stripFolder_Click(object sender, EventArgs e)
         {
@@ -1463,5 +1465,137 @@ namespace FileExplorer_240075
         }
         #endregion
 
+        #region Exportar para XML
+
+        private void AddContent(XElement element, DirectoryInfo dir, bool includeFiles)
+        {
+            try
+            {
+                if (includeFiles)
+                {
+                    foreach (FileInfo file in dir.EnumerateFiles())
+                    {
+                        if ((file.Attributes & FileAttributes.Hidden) == FileAttributes.Hidden)
+                        {
+                            continue;
+                        }
+
+                        element.Add(new XElement("File",
+                            new XAttribute("name", file.Name),
+                            new XAttribute("path", file.FullName)));
+                    }
+                }
+
+                foreach (DirectoryInfo sub in dir.EnumerateDirectories())
+                {
+                    if ((sub.Attributes & (FileAttributes.Hidden | FileAttributes.ReparsePoint)) != 0)
+                    {
+                        continue;
+                    }
+
+                    XElement folder = new XElement("Folder",
+                        new XAttribute("name", sub.Name),
+                        new XAttribute("path", sub.FullName));
+
+                    element.Add(folder);
+                    AddContent(folder, sub, includeFiles);
+                }
+            }
+            catch (UnauthorizedAccessException)
+            {
+            }
+            catch (IOException)
+            {
+            }
+        }
+        private async void exportarTudoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog save = new SaveFileDialog();
+            save.Filter = "XML (*.xml)|*.xml";
+            save.FileName = "ThisPC.xml";
+
+            if (save.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
+            exportarTudoToolStripMenuItem.Enabled = false;
+
+            try
+            {
+                await Task.Run(() =>
+                {
+                    XElement root = new XElement("ThisPC");
+
+                    foreach (DriveInfo drive in DriveInfo.GetDrives())
+                    {
+                        if (drive.IsReady == false)
+                        {
+                            continue;
+                        }
+
+                        XElement element = new XElement("Drive",
+                            new XAttribute("path", drive.Name));
+
+                        root.Add(element);
+                        AddContent(element, drive.RootDirectory, true);
+                    }
+
+                    root.Save(save.FileName);
+                });
+
+                MessageBox.Show("Exportação concluída.", "Export");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Export");
+            }
+
+            exportarTudoToolStripMenuItem.Enabled = true;
+        }
+
+        private async void exportarPasteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (currentPath == "")
+            {
+                MessageBox.Show("Abre primeiro uma pasta.", "Export");
+                return;
+            }
+
+            DirectoryInfo dir = new DirectoryInfo(currentPath);
+
+            SaveFileDialog save = new SaveFileDialog();
+            save.Filter = "XML (*.xml)|*.xml";
+            save.FileName = "Estrutura.xml";
+
+            if (save.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
+            exportarPasteToolStripMenuItem.Enabled = false;
+
+            try
+            {
+                await Task.Run(() =>
+                {
+                    XElement root = new XElement("Folder",
+                        new XAttribute("name", dir.Name),
+                        new XAttribute("path", dir.FullName));
+
+                    AddContent(root, dir, false);
+                    root.Save(save.FileName);
+                });
+
+                MessageBox.Show("Exportação concluída.", "Export");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Export");
+            }
+
+            exportarPasteToolStripMenuItem.Enabled = true;
+        }
+        #endregion
     }
 }
